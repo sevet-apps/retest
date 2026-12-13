@@ -1,0 +1,563 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "id": 1,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -119.19958858698179,
+          46.251209499798215
+        ]
+      },
+      "properties": {
+        "OBJECTID": 1,
+        "Name": "LIVINGSTON",
+        "Type": "ELEMENTARY SCHOOL",
+        "FullAddress": "2515 ROAD 84, Pasco, WA 99301",
+        "Lifecycle": "Active"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 2,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -119.1185416613365,
+          46.24657984994936
+        ]
+      },
+      "properties": {
+        "OBJECTID": 2,
+        "Name": "FROST",
+        "Type": "ELEMENTARY SCHOOL",
+        "FullAddress": "1915 N 22ND AVE, Pasco, WA 99301",
+        "Lifecycle": "Active"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 3,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -119.1459006335653,
+          46.2383665083915
+        ]
+      },
+      "properties": {
+        "OBJECTID": 3,
+        "Name": "TRICITIES ADVENTIST ACADEMY",
+        "Type": "CHRISTIAN SCHOOL",
+        "FullAddress": "4115 W HENRY ST, Pasco, WA 99301",
+        "Lifecycle": "Active"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 4,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -119.14205584361598,
+          46.24382827124217
+        ]
+      },
+      "properties": {
+        "OBJECTID": 4,
+        "Name": "TWAIN",
+        "Type": "ELEMENTARY SCHOOL",
+        "FullAddress": "1801 N ROAD 40, Pasco, WA 99301",
+        "Lifecycle": "Active"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 5,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -119.20420099667895,
+          46.25448990627715
+        ]
+      },
+      "properties": {
+        "OBJECTID": 5,
+        "Name": "McLOUGHLIN",
+        "Type": "MIDDLE SCHOOL",
+        "FullAddress": "2803 ROAD 88, Pasco, WA 99301",
+        "Lifecycle": "Active"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 6,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -119.12817333430782,
+          46.25190767815054
+        ]
+      },
+      "properties": {
+        "OBJECTID": 6,
+        "Name": "NEW HORIZONS",
+        "Type": "HIGH SCHOOL",
+        "FullAddress": "3110 W ARGENT RD, Pasco, WA 99301",
+        "Lifecycle": "Active"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 7,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -119.07706701796593,
+          46.240159752423494
+        ]
+      },
+      "properties": {
+        "OBJECTID": 7,
+        "Name": "WHITTIER",
+        "Type": "ELEMENTARY SCHOOL",
+        "FullAddress": "616 N WEHE ST, Pasco, WA 99301",
+        "Lifecycle": "Active"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 8,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -119.10127917875695,
+          46.23128031682399
+        ]
+      },
+      "properties": {
+        "OBJECTID": 8,
+        "Name": "LONGFELLOW",
+        "Type": "ELEMENTARY SCHOOL",
+        "FullAddress": "301 N 10TH AVE, Pasco, WA 99301",
+        "Lifecycle": "Active"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 9,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -119.10600762680252,
+          46.23947732769467
+        ]
+      },
+      "properties": {
+        "OBJECTID": 9,
+        "Name": "PASCO",
+        "Type": "HIGH SCHOOL",
+        "FullAddress": "1108 N 10TH AVE, Pasco, WA 99301",
+        "Lifecycle": "Active"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 10,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -119.12137256810426,
+          46.235474288396645
+        ]
+      },
+      "properties": {
+        "OBJECTID": 10,
+        "Name": "CHESS",
+        "Type": "ELEMENTARY SCHOOL",
+        "FullAddress": "715 N 24TH AVE, Pasco, WA 99301",
+        "Lifecycle": "Active"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 11,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -119.07064486275391,
+          46.24600601607104
+        ]
+      },
+      "properties": {
+        "OBJECTID": 11,
+        "Name": "OCHOA",
+        "Type": "MIDDLE SCHOOL",
+        "FullAddress": "1801 E SHEPPARD ST, Pasco, WA 99301",
+        "Lifecycle": "Active"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 12,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -119.1425889808269,
+          46.26793252596055
+        ]
+      },
+      "properties": {
+        "OBJECTID": 12,
+        "Name": "McGEE",
+        "Type": "ELEMENTARY SCHOOL",
+        "FullAddress": "4601 HORIZON DR, Pasco, WA 99301",
+        "Lifecycle": "Active"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 13,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -119.11145395933642,
+          46.23605806869965
+        ]
+      },
+      "properties": {
+        "OBJECTID": 13,
+        "Name": "EMERSON",
+        "Type": "ELEMENTARY SCHOOL",
+        "FullAddress": "1616 W OCTAVE, Pasco, WA 99301",
+        "Lifecycle": "Active"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 14,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -119.10865580532544,
+          46.236577924914144
+        ]
+      },
+      "properties": {
+        "OBJECTID": 14,
+        "Name": "ST PATRICK",
+        "Type": "CATHOLIC ELEMENTARY/MIDDLE SCHOOL",
+        "FullAddress": "1016 N 14TH AVE, Pasco, WA 99301",
+        "Lifecycle": "Active"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 15,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -119.07411570716879,
+          46.23324691843251
+        ]
+      },
+      "properties": {
+        "OBJECTID": 15,
+        "Name": "ROBINSON",
+        "Type": "ELEMENTARY SCHOOL",
+        "FullAddress": "125 S WEHE ST, Pasco, WA 99301",
+        "Lifecycle": "Active"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 16,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -119.19548655556945,
+          46.25810797795161
+        ]
+      },
+      "properties": {
+        "OBJECTID": 16,
+        "Name": "CHIAWANA",
+        "Type": "HIGH SCHOOL",
+        "FullAddress": "8125 W ARGENT RD, Pasco, WA 99301",
+        "Lifecycle": "Active"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 17,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -119.12211499650587,
+          46.252365283993896
+        ]
+      },
+      "properties": {
+        "OBJECTID": 17,
+        "Name": "COLUMBIA BASIN COLLEGE",
+        "Type": "COMMUNITY COLLEGE",
+        "FullAddress": "2600 N 20TH AVE, Pasco, WA 99301",
+        "Lifecycle": "Active"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 18,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -119.1594091032654,
+          46.283547825488526
+        ]
+      },
+      "properties": {
+        "OBJECTID": 18,
+        "Name": "FRANKLIN",
+        "Type": "STEM ELEMENTARY",
+        "FullAddress": "6010 ROAD 52, Pasco, WA 99301",
+        "Lifecycle": "Active"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 19,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -119.10367002175319,
+          46.24051470996017
+        ]
+      },
+      "properties": {
+        "OBJECTID": 19,
+        "Name": "CAPTIAN GRAY",
+        "Type": "ELEMENTARY SCHOOL",
+        "FullAddress": "1102 N 10TH, Pasco, WA 99301",
+        "Lifecycle": "Active"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 20,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -119.1945993010517,
+          46.24234226973197
+        ]
+      },
+      "properties": {
+        "OBJECTID": 20,
+        "Name": "KINGSPOINT",
+        "Type": "CHRISTIAN SCHOOL",
+        "FullAddress": "7900 W COURT ST, Pasco, WA 99301",
+        "Lifecycle": "Active"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 21,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -119.19913060406253,
+          46.281303768397876
+        ]
+      },
+      "properties": {
+        "OBJECTID": 21,
+        "Name": "ANGELOU",
+        "Type": "ELEMENTARY SCHOOL",
+        "FullAddress": "6001 N ROAD 84, Pasco, WA 99301",
+        "Lifecycle": "Active"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 22,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -119.07928130458264,
+          46.24028494247624
+        ]
+      },
+      "properties": {
+        "OBJECTID": 22,
+        "Name": "CURIE",
+        "Type": "STEM ELEMENTARY",
+        "FullAddress": "715 N. California, Pasco, WA 99301",
+        "Lifecycle": "Active"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 23,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -119.12139012832995,
+          46.2387525497954
+        ]
+      },
+      "properties": {
+        "OBJECTID": 23,
+        "Name": "STEVENS",
+        "Type": "MIDDLE SCHOOL",
+        "FullAddress": "1120 N 22ND AVE, Pasco, WA 99301",
+        "Lifecycle": "Active"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 24,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -119.16985453371447,
+          46.27935522532115
+        ]
+      },
+      "properties": {
+        "OBJECTID": 24,
+        "Name": "MCCLINTOCK",
+        "Type": "STEM ELEMENTARY",
+        "FullAddress": "5706 ROAD 60, Pasco, WA 99301",
+        "Lifecycle": "Active"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 25,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -119.21996381286624,
+          46.280616289231844
+        ]
+      },
+      "properties": {
+        "OBJECTID": 25,
+        "Name": "DELTA",
+        "Type": "HIGH SCHOOL",
+        "FullAddress": "5801 BROADMOOR BLVD, Pasco, WA 99301",
+        "Lifecycle": "Active"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 26,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -119.2166254538007,
+          46.27225216164856
+        ]
+      },
+      "properties": {
+        "OBJECTID": 26,
+        "Name": "TRI-CITIES PREP",
+        "Type": "CATHOLIC HIGH SCHOOL",
+        "FullAddress": "9612 ST THOMAS DR, Pasco, WA 99301",
+        "Lifecycle": "Active"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 27,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -119.19768913070696,
+          46.26223617248276
+        ]
+      },
+      "properties": {
+        "OBJECTID": 27,
+        "Name": "THREE RIVERS",
+        "Type": "ELEMENTARY SCHOOL",
+        "FullAddress": "3901 road 84, Pasco, WA 99301",
+        "Lifecycle": "Active"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 28,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -119.20976951178915,
+          46.28654425062959
+        ]
+      },
+      "properties": {
+        "OBJECTID": 28,
+        "Name": "COLUMBIA RIVER",
+        "Type": "ELEMENTARY SCHOOL",
+        "FullAddress": "901 BURNS RD, Pasco, WA 99301",
+        "Lifecycle": "Active"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 29,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -119.21362800020165,
+          46.28740397548252
+        ]
+      },
+      "properties": {
+        "OBJECTID": 29,
+        "Name": "RAY REYNOLDS",
+        "Type": "MIDDLE SCHOOL",
+        "FullAddress": "9507 BURNS RD, Pasco, WA 99301",
+        "Lifecycle": "Active"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 30,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -119.17118786736215,
+          46.28824926549339
+        ]
+      },
+      "properties": {
+        "OBJECTID": 30,
+        "Name": "SAGEVIEW HIGH",
+        "Type": "HIGH SHOOL",
+        "FullAddress": "6091 Burns Rd, Pasco, WA 99301",
+        "Lifecycle": "Active"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 31,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -119.07674481295315,
+          46.245223353022695
+        ]
+      },
+      "properties": {
+        "OBJECTID": 31,
+        "Name": "ORION HIGH",
+        "Type": "HIGH SCHOOL",
+        "FullAddress": "1901 E Salt Lake St, Pasco, WA 99301",
+        "Lifecycle": "Active"
+      }
+    }
+  ]
+}

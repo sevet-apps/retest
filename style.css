@@ -227,3 +227,70 @@ th:last-child,td:last-child{text-align:right;white-space:nowrap}
 @media(max-width:504px){.directory{top:12px;right:12px;font-size:0}.directory svg{display:block;width:20px;height:20px}.choice div{gap:6px}.choice code{font-size:11px}table{font-size:11px}.edge span{font-size:12px}.edge{font-size:11px}.switch button{padding-inline:13px}.modal-body p,.modal-body li{font-size:13px}}
 @media(max-width:363px){nav button{padding:0 5px;gap:4px}header{padding-inline:12px;gap:6px}.edge{font-size:10px;gap:4px}.edge span{font-size:11px}header strong{gap:5px}.choice{padding:11px 9px}.choice b{font-size:12px}.school-page aside{padding-inline:16px}.proof{padding:12px}.bars{right:2px;gap:7px}.bars span:nth-child(n):after{width:29px}.toolbar button:nth-child(4){display:none}.school h1{font-size:19px}.hero .status{font-size:10px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+/* City directory */
+.map-page{--rail:clamp(332px,28vw,416px);background:#e7eae8;isolation:isolate}
+.map-page:before{display:none}
+.geo{position:absolute;inset:0 0 0 var(--rail);touch-action:none;cursor:grab}
+.geo:active{cursor:grabbing}
+.geo:focus-visible{outline-offset:-3px}
+.map-page .geo canvas{display:block}
+.map-page .directory-card{display:flex;flex-direction:column;align-self:stretch;width:var(--rail);margin:0;border:0;border-radius:0;box-shadow:6px 0 22px #1934560d;max-height:100%;padding:28px 0 0;overflow:hidden}
+.directory-card h1,.directory-card .meta{margin:0 24px}
+.directory-card .meta{margin-top:3px}
+.search{display:flex;align-items:center;margin:21px 22px 4px;gap:10px;border:1px solid #dfe6ee;padding:0 12px;border-radius:11px;color:var(--muted);height:45px}
+.search:focus-within{border-color:var(--blue);box-shadow:0 0 0 3px #1f63ff19}
+.search input{background:transparent;outline:0;font:inherit;width:100%;border:none;color:var(--ink);height:100%;min-width:0}
+#results{flex:1;overflow:auto;scrollbar-width:thin;padding:0 15px 20px;overscroll-behavior:contain}
+.count{font-size:12px;padding:17px 10px 10px;color:var(--muted);font-weight:550}
+.school-icon{width:37px;height:37px;border-radius:11px;background:#eff3f8;color:#63788f;display:grid;place-items:center;flex-shrink:0}
+.school-row{padding:14px 10px;display:flex;width:100%;align-items:center;text-align:left;gap:12px;justify-content:flex-start;border-radius:13px}
+.school-row + .school-row{margin-top:2px}
+.school-row.feature{color:#134ecc;background:#eef4ff}
+.feature .school-icon{background:var(--blue);color:white}
+.school-row:hover{background:#f4f7fc}
+.school-row>svg{margin-left:auto;color:#6b798f}
+.school-row b,.report b{font-weight:590}
+.school-row p,.report p{margin-top:2px;font-size:12px}
+.back{margin:15px 0;color:#1556df;font-size:13px;font-weight:550;min-height:32px}
+.school-detail{padding:0 9px 16px}
+.school-detail h2{font-size:23px;letter-spacing:-.045em;line-height:1.28;margin-bottom:10px}
+.address{display:flex;align-items:center;gap:5px;margin:6px 0}
+.school-detail .primary{font-size:13px}
+.school-detail h3{margin:23px 0 11px}
+.report{display:flex;justify-content:start;padding:13px 0;border-top:1px solid var(--line);border-radius:0;gap:12px}
+.report>svg{color:var(--muted)}.report>svg:last-child{margin-left:auto}
+.pins{position:absolute;inset:0;pointer-events:none}
+.map-pin{position:absolute;transform:translate(-50%,-50%);border-radius:50%;box-shadow:0 2px 6px #203c652b,0 1px 3px #162b4626;pointer-events:auto;color:#fff;background:#2664ec;width:31px;height:31px;border:2px solid white;font-size:13px;font-weight:650}
+.map-pin.selected{background:#1355f4;width:41px;height:41px;border-width:2.5px;box-shadow:0 0 0 7px #2664ec29,0 4px 11px #203c653b;z-index:2}
+.map-pin span{position:absolute;top:calc(100% + 10px);border-radius:9px;white-space:nowrap;box-shadow:0 3px 14px #2c43642e;padding:7px 10px;font-size:12px;background:white;color:#1b324d;margin-left:calc(2 * var(--shift,0px))}
+.map-pin.cluster{background:#233551;width:35px;height:35px}
+.map-pin.missing{background:#6b8298}
+.map-pin:hover,.map-pin:focus-visible{color:white;transform:translate(-50%,-50%) scale(1.13);z-index:5}
+.map-tools{flex-direction:column;bottom:49px;right:21px}
+.map-tools button{height:39px;width:39px}
+.credit{position:absolute;bottom:0;right:0;font-size:10px;color:#425066;padding:4px 8px;background:#ffffffed;border-radius:8px 0 0;white-space:nowrap}
+.credit svg{display:none}
+@media(max-width:800px){
+ .map-page{display:flex;height:calc(100dvh - 98px);min-height:540px;flex-direction:column;overflow:hidden}
+ .geo{position:relative;inset:auto;flex:none;height:42%}
+ .map-page .directory-card{width:100%;flex:1;max-height:unset;box-shadow:0 -4px 16px #13264712;padding:15px 0 0}
+ .directory-card h1{font-size:20px;margin:0 18px}.directory-card .meta{position:absolute;right:17px;top:19px;margin:0;font-size:12px}
+ .search{margin:12px 16px 3px;height:42px}
+ #results{padding-inline:10px}
+ .map-tools{top:12px;bottom:auto;right:8px;padding:2px}.map-tools button{width:33px;height:35px}
+ .credit{bottom:58%;font-size:9px;max-width:100%}
+ .map-pin{width:23px;height:23px;border-width:1.5px}.map-pin svg{width:13px}
+ .map-pin.selected{width:30px;height:30px}.map-pin.selected svg{width:16px}
+ .map-pin span{top:calc(100% + 5px);font-size:10px;padding:4px 8px}
+ .map-pin.cluster{width:26px;height:26px;font-size:11px}
+ .school-row{padding:10px 9px}.school-detail h2{font-size:20px}
+ .school-detail .primary{margin-top:13px}.back{margin:7px 0}.count{padding-top:10px}
+ .school-row.feature{margin-top:2px}
+}
+@media(max-width:360px){.directory-card .meta{font-size:10px;top:22px}.credit{font-size:8px}}
+.map-tools button:first-child{display:inline-flex}
+.count{display:flex;gap:15px;align-items:center;font-size:11.5px}
+.count span{display:inline-flex;align-items:center;gap:5px}
+.count em{background:#2664ec;width:8px;height:8px;border-radius:100%}.count span+span em{background:#6b8298}
+@media(max-width:360px){.count{font-size:10px;gap:10px}}
+@media(max-width:800px){.map-tools{top:auto;bottom:calc(58% + 28px);right:6px}.map-tools button{width:32px;height:34px}}
