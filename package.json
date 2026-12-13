@@ -1,0 +1,6 @@
+{
+  "name": "retest-pasco",
+  "type": "module",
+  "private": true,
+  "scripts": { "test": "node --test" }
+}
