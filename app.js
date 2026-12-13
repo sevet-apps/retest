@@ -55,7 +55,7 @@ function school() {
     </div>
     <div class="legend"></div>
     ${btn('directory',i('list',16)+'Fountains','List fountains on this floor','directory')}
-    <div class="hint">${i('mouse',14)} Drag to rotate <b>·</b> Shift + drag to pan <b>·</b> Scroll to zoom</div>
+    <div class="touch-hint">Drag to rotate · Pinch to zoom · Two fingers to pan</div><div class="hint">${i('mouse',14)} Drag to rotate <b>·</b> Shift + drag to pan <b>·</b> Scroll to zoom</div>
   </section><aside aria-label="Fixture details"></aside>`
   card=$('aside')
   plan=new SchoolPlan($('section'),select)
@@ -185,7 +185,7 @@ function guide(){
     <li>Review the 23 ppb result and create a retest task for <b>LFES-028-CDF</b>.</li>
     <li>Try Room 16. The result is below 1 ppb, but the ID belongs to another fountain.</li>
     <li>Choose Room 9. Verify the source row ending in <b>006DW</b>, confirm, then export the CSV.</li></ol>
-    <p>Drag to rotate. Pinch or scroll to zoom. Use two fingers to pan. Shift + drag pans. Focus the plan and use arrows, Shift + arrows, +, − or Home. Layers opens the 2016 archive and local plan uploads.</p>
+    <p>Drag to rotate. Pinch or scroll to zoom. Use two fingers to pan. Shift + drag pans. On the focused plan, arrows rotate, Shift + arrows pan, + and − zoom, and Home resets the view. Layers opens the 2016 archive and local plan uploads.</p>
     ${btn('point:'+room9.id,(taskFor(room9)?'Return to':'Open')+' Room 9 '+i('arrow'),'','primary')}
     ${taskFor(room9)?btn('reset-task:'+room9.id,'Restart Room 9','','subtle'):''}`)
 }

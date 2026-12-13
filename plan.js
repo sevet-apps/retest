@@ -166,7 +166,9 @@ export class SchoolPlan {
     b.innerHTML=i(this.pan?'map':'orbit',21)
     b.title=b.ariaLabel=this.pan?'Switch to rotation':'Switch to panning'
     this.world.ariaLabel=(this.pan?'Plan. Drag to pan.':'Plan. Drag to rotate. Shift and drag to pan.')+
-      ' Pinch or scroll to zoom. Pan with two fingers. Use arrows to move, plus and minus to zoom, Home to reset.'
+      ' Pinch or scroll to zoom. Pan with two fingers. '+
+      (this.pan?'Arrow keys pan. ':'Arrow keys rotate. Shift and arrow keys pan. ')+
+      'Use plus and minus to zoom, Home to reset.'
   }
   action(type) {
     if(type==='mode'){this.pan=!this.pan;this.showMode()}
