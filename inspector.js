@@ -21,7 +21,9 @@ function chart(tests) {
 }
 
 function choose(f) {
-  const options=candidates.slice().sort((a,b)=>a.sample.endsWith('005DW')?-1:b.sample.endsWith('005DW')?1:0)
+  const trial=fixtures.find(x=>x.room===(f.room===16?9:16))
+  const options=[trial,f,...fixtures.filter(x=>x!==trial&&x!==f&&x.needsTask)]
+    .map(x=>candidates.find(t=>t.fixture===x.id))
   return `<div class="step">
     <h3 tabindex="-1" id="step">Attach a sample</h3>
     <p>Jan 16, 2025 · ${pdf('jan',2,'PBS report, p. 2','inline')}</p>
@@ -62,13 +64,13 @@ export function inspector(f,task,record=false) {
   return `<div class="title"><span>${i('drop',17)} Drinking fountain</span>${btn('close-card',i('x',20),'Close fixture')}</div>
     <div class="hero"><h2 tabindex="-1" id="fixture-title" class="${f.name.length>9?'compact':''}">${f.name}</h2>
       ${btn('copy','<code>'+f.id+i('copy',14)+'</code>','Copy fixture ID '+f.id,'copy')}
-      <div class="status ${old?'neutral':returned?'good':''}">${i(old?'time':returned?'check':'alert',15)} ${label}</div>
+      ${step?'':'<div class="mobile-reading">'+esc(rows.at(-1).ppb)+' ppb</div>'}<div class="status ${old?'neutral':returned?'good':''}">${i(old?'time':returned?'check':'alert',15)} ${label}</div>
       <img src="assets/fountain.svg" alt="" width="145" height="145">
     </div>
     ${btn('location',i('locate',16)+(old?'2016 point · Figure 1':'Room only · Placement unverified')+i('info',15),'','precise')}
     ${step?'':action}<hr>
     ${step?(task.sample?verify(f):choose(f)):`${chart(rows)}
-      ${returned?`<p class="return-note">Service status from the district action plan. ${done?'Sample confirmed in this demo.':''}</p>`:''}
+      ${returned?`<p class="return-note">Service status from the district action plan.</p>`:''}
       ${history(f,rows)}${source}${done?btn('reset-task','Replay October 2024','','link secondary'):''}
       ${old?`<p class="return-note">2016 record only. This ID does not establish a match to a later fixture.</p>`:''}`}`
 }
@@ -83,7 +85,7 @@ export function evidence(f) {
       <tbody>${f.tests.map(t=>`<tr class="${t.doc==='oct'?'highlight':''}"><td>${shortDate(t.date)}</td><td>${t.sample}</td><td>${esc(t.ppb)} ppb</td></tr>`).join('')}</tbody></table>
       <div class="return-note">${i('check',16)} Remediation complete · Returned to service</div>
     </div>
-    <p>Transcribed from the complete plan, including the later outcome. The Oct 9, 2024 sample was received as a result on Nov 15. The district records the service decision separately from the sample date.</p>
+    <p>Transcribed from the complete plan, including the later outcome. The district received the Oct 9, 2024 test results on Nov 15. The district records the service decision separately from the sample date.</p>
     ${pdf('plan',f.page,'Open original PDF · p. '+f.page,'primary')}
     ${pdf('plan',1,'Sampling and receipt dates · p. 1')}`,'wide')
 }

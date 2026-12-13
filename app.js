@@ -1,12 +1,13 @@
 import {logo,icon as i} from './icons.js'
 import {sources} from './data/sources.js'
-import {room9,fixtures,archive,findFixture,docs} from './data/fixtures.js'
+import {room9,fixtures,archive,findFixture} from './data/fixtures.js'
 import {inspector,locationDetail,evidence,testDetail} from './inspector.js'
 import {loadTasks,updateTask,compare,exportRecord,taskKey} from './workflow.js'
 import {$,$$,btn,link,pdf,modal,dialog,esc,moveFocus,narrow,toast,reduced} from './ui.js'
 import {SchoolPlan} from './plan.js'
 
 const main=$('main')
+let focusAfterMap=false
 let plan,map,card,f=room9,floor=1,historic=false,record=false,tasks=[],view='',loading=0
 const taskFor=fixture=>tasks.find(t=>t.fixture===fixture?.id)
 const status=fixture=>fixture.needsTask&&!taskFor(fixture)?.confirmed?'needs':'ok'
@@ -53,7 +54,7 @@ function school() {
       ${[['mode','orbit','Switch to panning'],['minus','minus','Zoom out'],['plus','plus','Zoom in'],['top','layers','Toggle overhead view'],['reset','reset','Reset camera']].map(([key,name,label])=>btn('camera:'+key,i(name,20),label)).join('')}
     </div>
     <div class="legend"></div>
-    ${btn('directory',i('list',16)+'Fountains','','directory')}
+    ${btn('directory',i('list',16)+'Fountains','List fountains on this floor','directory')}
     <div class="hint">${i('mouse',14)} Drag to rotate <b>·</b> Shift + drag to pan <b>·</b> Scroll to zoom</div>
   </section><aside aria-label="Fixture details"></aside>`
   card=$('aside')
@@ -91,7 +92,7 @@ function select(item,focus=true) {
   if(dialog.open)dialog.close()
   f=item;floor=f.floor;historic=!!f.historic;record=false
   remember()
-  if(view!=='plan'){navigate('plan');return}
+  if(view!=='plan'){focusAfterMap=true;navigate('plan');return}
   refresh(focus?'focus':'home',focus)
 }
 function save(action,sample) {
@@ -184,7 +185,7 @@ function guide(){
     <li>Review the 23 ppb result and create a retest task for <b>LFES-028-CDF</b>.</li>
     <li>Try Room 16. The result is below 1 ppb, but the ID belongs to another fountain.</li>
     <li>Choose Room 9. Verify the source row ending in <b>006DW</b>, confirm, then export the CSV.</li></ol>
-    <p>Drag to rotate. Pinch or scroll to zoom. Shift + drag pans. Focus the plan and use arrows, Shift + arrows, +, − or Home. Layers opens the 2016 archive and local plan uploads.</p>
+    <p>Drag to rotate. Pinch or scroll to zoom. Use two fingers to pan. Shift + drag pans. Focus the plan and use arrows, Shift + arrows, +, − or Home. Layers opens the 2016 archive and local plan uploads.</p>
     ${btn('point:'+room9.id,(taskFor(room9)?'Return to':'Open')+' Room 9 '+i('arrow'),'','primary')}
     ${taskFor(room9)?btn('reset-task:'+room9.id,'Restart Room 9','','subtle'):''}`)
 }
@@ -201,7 +202,12 @@ async function route(){
   window.scrollTo(0,0)
   view=location.hash==='#map'?'map':'plan'
   header()
-  if(view==='plan'){school();return}
+  if(view==='plan'){
+    school()
+    if(focusAfterMap)moveFocus($('#step')||$('#fixture-title'))
+    focusAfterMap=false
+    return
+  }
   main.innerHTML='<p class="loading">Opening Pasco schools…</p>'
   try{
     const {openMap}=await import('./map.js')

@@ -40,7 +40,7 @@ export function moveFocus(el,scroll=false) {
 // Shared pan, wheel and pinch math for the district map and both floors.
 export function gestures(el, {drag,zoom,stop,rotate}) {
   const pointers=new Map()
-  let previous, distance, moved=0
+  let previous, distance, center, moved=0
   const gap=()=>{
     const [a,b]=[...pointers.values()]
     return Math.hypot(a.x-b.x,a.y-b.y)
@@ -51,12 +51,17 @@ export function gestures(el, {drag,zoom,stop,rotate}) {
   }
   el.oncontextmenu=e=>e.preventDefault()
   el.onpointerdown=e=>{
-    if(e.target.closest('button,a,input') && e.pointerType!=='touch')return
+    if(e.target.closest('button,a,input') && e.pointerType!=='touch'){moved=0;return}
     stop()
     if(!pointers.size)moved=0
     pointers.set(e.pointerId,point(e))
     previous=point(e)
-    if(pointers.size===2) distance=gap()
+    if(pointers.size===2) {
+      distance=gap()
+      const [a,b]=[...pointers.values()]
+      center={x:(a.x+b.x)/2,y:(a.y+b.y)/2}
+      moved=10
+    }
     if(!e.target.closest('button'))el.setPointerCapture(e.pointerId)
   }
   el.onpointermove=e=>{
@@ -67,7 +72,10 @@ export function gestures(el, {drag,zoom,stop,rotate}) {
     if(moved>5 && !el.hasPointerCapture(e.pointerId))el.setPointerCapture(e.pointerId)
     if(pointers.size===2) {
       const [a,b]=[...pointers.values()],next=gap()
-      if(distance>5)zoom(next/distance,(a.x+b.x)/2,(a.y+b.y)/2)
+      const c={x:(a.x+b.x)/2,y:(a.y+b.y)/2}
+      if(distance>5)zoom(next/distance,center.x,center.y)
+      drag(c.x-center.x,c.y-center.y)
+      center=c
       distance=next
     } else if(moved>3){
       if(rotate && !e.shiftKey && e.buttons!==2)rotate(dx,dy)

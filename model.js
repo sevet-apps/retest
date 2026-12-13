@@ -30,7 +30,15 @@ export function geometry(floor, selected, status) {
  const fill=(x,y,w,h,color)=>{c.fillStyle=color;c.fillRect(x,y,w,h)}
  const box=(x,y,w,d,h,kind='wall',z=0)=>{
    const box={x,y,w,d,h,style:palette[kind],z,kind}
-   if (!z) fill(x+1.9,y+0.9,w+1,d+2,'#34537720')
+   if (!z) {
+     fill(x+1.9,y+0.9,w+1,d+2,'#34537720')
+     if (kind!=='wall' && kind!=='glass') {
+       c.save()
+       c.shadowColor='#35517954';c.shadowBlur=10;c.shadowOffsetX=4;c.shadowOffsetY=5
+       fill(x,y,w,d,'#61708455')
+       c.restore()
+     }
+   }
    boxes.push(box)
  }
  function wall(x,y,length,vertical,edge,door,kind) {
@@ -95,6 +103,7 @@ export function geometry(floor, selected, status) {
        const a=x+18+i*(w-44)/2, b=cy-11+j*24
        box(a+1,b+7,7,5,5,'blue')
        box(a-1,b,12,7,6,active?'wood':'desk')
+       if((i+j+Math.floor(x))%3===0)box(a,b+1,4,4,.5,'silver',6)
      }
    } else if(type==='tables'||type==='table') {
      const cols=w>100?3:2,rows=h>130?5:1
@@ -107,7 +116,7 @@ export function geometry(floor, selected, status) {
    } else if(type==='books'){
      for(let i=0;i<5;i++){
        box(x+16+21*i,y+26,9,50,12,'wood')
-       for(let j=0;j<10;j++) fill(x+15+i*21,y+28+4*j,11,2,'#829fb7')
+       for(let j=0;j<5;j++)box(x+17+i*21,y+28+9*j,7,6,1,(j+i)%2?'silver':'blue',12)
      }
      box(X-46,Y-38,24,12,6,'desk')
    } else if(type==='kitchen'||type==='office'){
@@ -127,7 +136,7 @@ export function geometry(floor, selected, status) {
    add(X,y,h,true,ext('r'),door==='r',kind)
    if(typeof name==='number'||['Library','Gym','Cafeteria','Music','Kitchen','Lounge'].includes(name))labels.push({name,x:cx,y:cy})
  }
- // Prefer uninterrupted window ribbons, leave gaps at corridors for doorways.
+ // Drop exact duplicates at shared walls. Preserve doors and selected edges.
  for(const d of defs) {
    const [x,y,l,v,e,door,kind]=d
    if(kind==='wall' && defs.some(([a,b,m,u,,gap,k])=>v===u && x===a && y===b && m===l && (k!=='wall'||(!door&&gap))))continue
@@ -136,7 +145,7 @@ export function geometry(floor, selected, status) {
  return {tile,minX,minY,boxes,outline,labels}
 }
 
-export function paint(ctx, geo, view, width, height, density) {
+export function paint(ctx, geo, view, width, height, density, padX=0, padY=0) {
  const {tile,minX,minY,boxes,outline,labels}=geo
  const {angle,tilt,zoom,x,y}=view
  const A=Math.cos(angle),B=Math.sin(angle),C=Math.sin(tilt),D=Math.cos(tilt)
@@ -151,8 +160,9 @@ export function paint(ctx, geo, view, width, height, density) {
    const [a,b]=at([px,py],z)
    return [offX+a*k,offY+b*k]
  }
- ctx.setTransform(density,0,0,density,0,0)
- ctx.clearRect(0,0,width,height)
+ ctx.setTransform(1,0,0,1,0,0)
+ ctx.clearRect(0,0,ctx.canvas.width,ctx.canvas.height)
+ ctx.setTransform(density,0,0,density,padX*density,padY*density)
  ctx.save()
  ctx.translate(offX,offY);ctx.scale(k,k)
  const poly=(ps,color,edge)=>{
@@ -179,6 +189,7 @@ export function paint(ctx, geo, view, width, height, density) {
  for(const o of items){
    const {x:u,y:v,w,d,z,h,style:s,kind}=o
    const a=at([u,v],z+h),b=at([u+w,v],z+h),c=at([u+w,v+d],z+h),e=at([u,v+d],z+h)
+   if(Math.max(a[0],b[0],c[0],e[0])*k+offX < -padX || Math.min(a[0],b[0],c[0],e[0])*k+offX > width+padX*2)continue
    const face=(p,q,side)=>{
      const g=ctx.createLinearGradient(p[0],p[1],p[0],p[1]+h*D+.1)
      g.addColorStop(0,s[side]);g.addColorStop(1,kind==='wall'?(side===1?'#bdcbd9':'#99acc2'):s[side])

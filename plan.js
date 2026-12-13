@@ -47,7 +47,7 @@ export class SchoolPlan {
     layer.innerHTML=labels.map(p=>`<span aria-hidden="true" class="label">${p.name}</span>`).join('')+
       this.points.map(f=>{
         const chosen=f===selected
-        const caption=f.name+' · '+(historic?f.id:'Room only')
+        const caption=f.name+' · '+(historic?f.id:'Approx.')
         const status=historic?'2016 sampling point':getStatus(f)==='ok'?'Returned to service':'Retest needed'
         return btn('point:'+f.id,i('drop',chosen?21:18)+(chosen?`<span>${caption}</span>`:''),
           f.name+', '+f.id+' · '+status,'marker '+(chosen?'chosen ':'')+(historic?'archived':getStatus(f)==='ok'?'ok':'warn'))
@@ -73,12 +73,16 @@ export class SchoolPlan {
   draw(){
     const w=this.world.clientWidth,h=this.world.clientHeight
     if(!this.g||!w||!h)return
-    const ratio=clamp(devicePixelRatio,1.35,2.4)
-    if(this.canvas.width!==Math.round(w*ratio)||this.canvas.height!==Math.round(h*ratio)){
-      this.canvas.width=Math.round(w*ratio)
-      this.canvas.height=Math.round(h*ratio)
+    const ratio=clamp(devicePixelRatio,1.35,2.25)
+    const padX=this.world.offsetLeft,padY=this.world.offsetTop
+    const W=this.node.clientWidth,H=this.node.clientHeight
+    if(this.canvas.width!==Math.round(W*ratio)||this.canvas.height!==Math.round(H*ratio)){
+      this.canvas.width=Math.round(W*ratio)
+      this.canvas.height=Math.round(H*ratio)
+      Object.assign(this.canvas.style,{left:-padX+'px',top:-padY+'px',width:W+'px',height:H+'px'})
     }
-    const {project,k}=paint(this.ctx,this.g,this.view,w,h,ratio)
+    this.world.classList.toggle('zoomed',this.view.zoom>1.08||Math.abs(this.view.y)>25||Math.abs(this.view.x)>25)
+    const {project,k}=paint(this.ctx,this.g,this.view,w,h,ratio,padX,padY)
     this.project=project
     const locations=[]
     const list=this.entries.map(entry=>{
@@ -87,19 +91,38 @@ export class SchoolPlan {
     })
     list.sort((a,b)=>(a.f===this.selected?-1:b.f===this.selected?1:0))
     for(const {node,x,y,label,f,text} of list){
-      const inView=x>=-5&&x<=w+5&&y>=1&&y<=h+20
+      const inView=x>=1&&x<=w-1&&y>=3&&y<=h+12
       if(label){
         node.hidden=!inView||!this.labels||k<.32||k<.54&&typeof text==='string'&&!['Library','Gym'].includes(text)||
           list.some(p=>!p.label&&Math.abs(x-p.x)<(typeof text==='number'?22:43)&&Math.abs(y-p.y+13)<21)
       } else {
-        const close=locations.some(([u,v])=>Math.hypot(u-x,v-y)<(narrow()?29:36))
+        const close=locations.some(([u,v])=>Math.hypot(u-x,v-y)<(narrow()?24:34))
         node.hidden=!inView||close
         if(!node.hidden)locations.push([x,y])
-        node.classList.toggle('below',y<68)
-        node.style.setProperty('--shift',clamp(x,65,w-65)-x+'px')
+
       }
       node.style.left=x.toFixed(2)+'px';node.style.top=y.toFixed(2)+'px'
     }
+    const current=list.find(p=>p.f&&p.f===this.selected)
+    if(current&&!current.node.hidden)this.placeCaption(current,locations,w,h)
+  }
+  placeCaption({node,x,y},locations,w,h){
+    const small=narrow(), half=node.querySelector("span").offsetWidth/2
+    const radius=small?12:16
+    let best
+    for(const below of [false,true]){
+      const mid=y+(below?(small?23:27):-(small?49:68))
+      for(const delta of [0,12,-12,24,-24,36,-36,48,-48]){
+        if(Math.abs(delta)>half-9)continue
+        const at=clamp(x+delta,half+3,w-half-3)
+        const clashes=locations.slice(1).filter(([a,b])=>
+          Math.abs(a-at)<half+radius+7 && Math.abs(b-radius-mid)<radius+(small?19:23))
+        const cost=clashes.length*100+Math.abs(at-x)+(below?12:0)+(mid<8||mid>h-4?200:0)
+        if(!best||cost<best.cost)best={cost,below,offset:at-x}
+      }
+    }
+    node.classList.toggle('below',best.below)
+    node.style.setProperty('--shift',best.offset+'px')
   }
   to(next,duration=550){
     this.stop()
@@ -142,7 +165,8 @@ export class SchoolPlan {
     this.world.classList.toggle('panning',!!this.pan)
     b.innerHTML=i(this.pan?'map':'orbit',21)
     b.title=b.ariaLabel=this.pan?'Switch to rotation':'Switch to panning'
-    this.world.ariaLabel=this.pan?'Plan. Drag to pan, scroll to zoom.':'Plan. Drag to rotate, Shift and drag to pan, scroll to zoom.'
+    this.world.ariaLabel=(this.pan?'Plan. Drag to pan.':'Plan. Drag to rotate. Shift and drag to pan.')+
+      ' Pinch or scroll to zoom. Pan with two fingers. Use arrows to move, plus and minus to zoom, Home to reset.'
   }
   action(type) {
     if(type==='mode'){this.pan=!this.pan;this.showMode()}
@@ -177,7 +201,7 @@ export class SchoolPlan {
     this.canvas.onclick=e=>{
       if(this.historic)return
       const {left,top}=this.canvas.getBoundingClientRect()
-      const a=e.clientX-left,b=e.clientY-top
+      const a=e.clientX-left-this.world.offsetLeft,b=e.clientY-top-this.world.offsetTop
       for(const f of this.points){
         const [,x,y,X,Y]=floorData(f.floor).rooms.find(([id])=>id===f.room)
         const corners=[[x,y],[X,y],[X,Y],[x,Y]].map(p=>this.project(...p,9))

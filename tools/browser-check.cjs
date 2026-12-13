@@ -1,0 +1,223 @@
+const {chromium}=require('playwright')
+const assert=require('node:assert/strict')
+const fs=require('node:fs')
+const host=process.argv[2]||'http://127.0.0.1:8123/'
+const path=require('node:path')
+const out=path.resolve('browser-output')
+fs.mkdirSync(out,{recursive:true})
+process.chdir(out)
+const publicSite=host.startsWith('https:')
+const tag=publicSite?'public':'retest'
+const scope={phase:'production',project:'retest',choice:'A'}
+const csvName='Retest-LFES-028-CDF.csv'
+const samples=[['371665','4','2024-06-05','1'],['389596','23','2024-10-09','3'],['WA-11001-2790-006DW','<1','2025-01-16','2']]
+const rows=[]
+async function check(browser,width,height,deep) {
+ const context=await browser.newContext({viewport:{width,height},acceptDownloads:true,hasTouch:width<550,reducedMotion:width===320?'reduce':'no-preference',locale:'en-US'})
+ const page=await context.newPage()
+ const shot=async n=>{await page.waitForTimeout(300);await page.screenshot({path:tag+'-A-'+width+n+'.png'})}
+ const item=a=>page.locator('[data-action="'+a+'"]:visible').first()
+ const click=async a=>item(a).click()
+ const text=s=>page.locator(s).first().innerText()
+ const row={...scope,width,height,functional:deep,status:'RUNNING',diagnostics:[],checks:[]}
+ const pass=key=>row.checks.push(key)
+ const wide=async key=>{
+   const layout=await page.evaluate(()=>({
+     w:innerWidth,scroll:document.documentElement.scrollWidth,
+     overflow:[...document.querySelectorAll('header,aside,.title,.primary,.hero,.choices,.stack,.proof,.modal-body,.school,.result,.toolbar,.school-detail')].filter(e=>e.scrollWidth>e.clientWidth+3).map(e=>e.className)}))
+   assert.ok(layout.w>=layout.scroll&&layout.overflow.length===0,key+': '+JSON.stringify(layout))
+ }
+ page.setDefaultTimeout(7500)
+ page.setDefaultNavigationTimeout(24000)
+ const fallback=width===390||width===320
+ if(fallback)await page.route('https://gis.pasco-wa.gov/**',r=>r.fulfill({status:200,contentType:'application/json',headers:{'Access-Control-Allow-Origin':'*'},body:'{"error":{"code":503}}'}))
+ page.on('pageerror',e=>row.diagnostics.push('Exception '+e.message))
+ page.on('console',m=>{if(m.type()==='error')row.diagnostics.push(m.text())})
+ page.on('response',resp=>{if(resp.status()>=400)row.diagnostics.push('HTTP '+resp.status()+' '+resp.url())})
+ try {
+  await page.goto(host)
+  await item('create').waitFor()
+  await page.evaluate(()=>document.fonts.ready)
+  await page.waitForTimeout(380)
+  await shot('')
+  await wide('initial')
+  const gap=await page.evaluate(()=>{
+    const r=document.querySelector('.chosen span').getBoundingClientRect()
+    return Math.min(...[...document.querySelectorAll('.marker:not(.chosen):not([hidden])')].map(e=>{
+      const s=e.getBoundingClientRect()
+      return Math.max(s.left-r.right,r.left-s.right,s.top-r.bottom,r.top-s.bottom)
+    }))
+  })
+  row.gap=gap
+  if(gap<4)console.log(width,'pin gap',gap)
+  assert.ok(gap>=4,'pin collision')
+  const launch=await item('create').boundingBox()
+  row.primary=launch
+  assert.ok(launch.y+launch.height<=height,'Primary below fold '+JSON.stringify(launch))
+  assert.equal(await text('h2'),'Room 9')
+  assert.match(await text('.metric'),/23\s*ppb/)
+  assert.match(await text('.edge'),/Oct 2024/)
+  pass('Room 9 first screen, visible action and dated lead result')
+  await click('map')
+  await page.locator('#search').waitFor()
+  assert.equal(await page.locator('.school-row').count(),30)
+  assert.equal(await page.locator('.map-pin.selected').count(),1)
+  await page.waitForTimeout(690)
+  await wide('map')
+  await shot('-map')
+  row.source=await text('#mode')
+  if(fallback)assert.match(row.source,/Saved/)
+  await page.locator('#search').fill('qxtyz')
+  assert.equal(await page.locator('.school-row').count(),0)
+  await click('clear')
+  await page.locator('#search').fill('stevens')
+  await click('school:23')
+  assert.match(await text('.school-detail'),/No reports/)
+  await click('backlist')
+  await page.locator('#search').fill('LoNGFel')
+  assert.equal(await page.locator('.school-row').count(),1)
+  await click('school:8')
+  await page.waitForTimeout(530)
+  await wide('school detail')
+  assert.match(await text('.address'),/301 N 10th Ave/)
+  assert.equal(await page.locator('.report').count(),5)
+  await shot('-longfellow')
+  await click('explore')
+  await item('create').waitFor()
+  assert.equal(await page.evaluate(()=>document.activeElement.id),'fixture-title')
+  pass('School map, 30 schools, empty search, data gaps, Longfellow address, five linked documents and plan')
+  if(deep){
+   await click('floor:2')
+   assert.equal(await text('h2'),'Room 23')
+   await click('floor:1')
+   await click('location')
+   assert.match(await text('dialog'),/CDF-P-18/)
+   assert.match(await text('dialog'),/LFES-028-CDF/)
+   await page.locator('dialog [data-action="point:CDF-P-18"]').click()
+   await page.waitForTimeout(750)
+   assert.match(await text('aside'),/L?CDF-P-18/)
+   await shot('-archive')
+   await click('location')
+   await page.locator('dialog [data-action="point:LFES-028-CDF"]').click()
+   await page.waitForTimeout(720)
+   assert.match(await text('aside'),/LFES-028-CDF/)
+   await click('camera:reset')
+   await page.waitForTimeout(600)
+   const pos=await item('point:LFES-028-CDF').boundingBox()
+   await click('point:LFES-028-CDF')
+   await page.waitForTimeout(770)
+   const focus=await item('point:LFES-028-CDF').boundingBox()
+   assert.ok(Math.abs(pos.x-focus.x)>5)
+   await shot('-focus')
+   pass('Two floors, room-level precision, separate 2016 ID, zoom on click')
+   await click('evidence')
+   assert.match(await text('dialog'),/Source: Pasco School District, Longfellow Action Plan, p. 4/)
+   await wide('proof')
+   await shot('-evidence')
+   await page.keyboard.press('Escape')
+   const detail=async ([sample,result,,pg])=>{
+      await click('test:'+sample)
+      const details=await text('dialog')
+      assert.ok(details.includes('LFES-028-CDF')&&details.includes(sample)&&details.includes(result+' ppb'))
+      const links=await page.locator('dialog a').evaluateAll(nodes=>nodes.map(el=>el.href))
+      assert.ok(links[0].endsWith('#page='+pg)&&links.some(l=>l.endsWith('#page=4')))
+      await wide('sample')
+      await page.keyboard.press('Escape')
+   }
+   await detail(samples[0]);await detail(samples[1])
+   await click('create')
+   assert.equal(await page.evaluate(()=>document.activeElement.id),'step')
+   await wide('task')
+   await page.reload()
+   await item('attach:WA-11001-2790-005DW').waitFor()
+   await click('tasks')
+   assert.match(await text('dialog'),/Room 9 · LFES-028-CDF/)
+   await page.keyboard.press('Escape')
+   await click('attach:WA-11001-2790-005DW')
+   assert.match(await text('.choice[aria-invalid=true]+.error'),/LFES-041-CDF/)
+   assert.equal(await item('export').count(),0)
+   assert.equal(await item('confirm:WA-11001-2790-006DW').count(),0)
+   await shot('-reject')
+   await click('attach:WA-11001-2790-006DW')
+   await page.waitForTimeout(630)
+   assert.match(await text('.proof'),/006DW/)
+   assert.match(await text('.proof'),/<1 ppb/)
+   await wide('match')
+   await shot('-match')
+   await click('detach')
+   await click('attach:WA-11001-2790-006DW')
+   await page.reload()
+   await click('confirm:WA-11001-2790-006DW')
+   await page.waitForTimeout(580)
+   await page.reload()
+   await item('export').waitFor()
+   await wide('confirmed')
+   const visible=await item('export').evaluate(b=>{
+     const r=b.getBoundingClientRect(),card=b.closest('aside').getBoundingClientRect()
+     return {top:r.top,bottom:r.bottom,extra:card.bottom-r.bottom,height:r.height}
+   })
+   row.export=visible
+   assert.ok(visible.height>=44&&visible.bottom<=height&&visible.extra>=16,'Export action cropped')
+   assert.equal(await text('.status'),'Returned to service')
+   assert.ok(await page.locator('.chosen.ok').count())
+   await shot('-done')
+   await detail(samples[2])
+   assert.ok((await text('.metric')).includes('<1'))
+   const download=page.waitForEvent('download')
+   await click('export')
+   const file=await download
+   assert.equal(file.suggestedFilename(),csvName)
+   const data=fs.readFileSync(await file.path(),'utf8')
+   fs.writeFileSync(tag+'-'+width+'.csv',data)
+   const lines=data.trim().split('\r\n')
+   assert.equal(lines.length,4)
+   for(const [j,[sample,ppb,date]] of samples.entries()){
+     const line=lines[j+1]
+     assert.ok(line.includes('LFES-028-CDF')&&line.includes('Room 9')&&line.includes('"'+sample+'"')&&line.includes('"'+ppb+'"')&&line.includes(date)&&line.includes('Returned to service')&&line.includes('#page=4'))
+   }
+   pass('Three dated sample detail links, stored open and attached tasks, 005DW rejection, 006DW review, detach, confirmation, green marker, CSV verified')
+   await click('reset-task');await click('reset-now:LFES-028-CDF')
+   await item('create').waitFor()
+   await click('layers')
+   await click('upload:LFES-028-CDF')
+   // A generated test fixture. No user floor plan or external PDF is required.
+   await page.locator('#plan-file').setInputFiles({
+     name:'test-floor.png',mimeType:'image/png',
+     buffer:fs.readFileSync(tag+'-A-'+width+'.png')
+   })
+   await page.locator('.placement').waitFor()
+   await page.waitForTimeout(240)
+   await page.locator('.placement').click()
+   await click('save-position')
+   await page.locator('.placement .saved').waitFor()
+   await wide('upload')
+   await shot('-manual')
+   await page.reload()
+   await click('location')
+   await click('upload:LFES-028-CDF')
+   await page.locator('.placement .saved').waitFor()
+   await click('remove');await click('remove')
+   await page.locator('.placement').waitFor({state:'hidden'})
+   pass('Replay reset, private plan upload, manual pin confirm, reload and local deletion')
+  }
+  assert.equal(row.diagnostics.length,0,row.diagnostics.join(','))
+  row.status='PASS'
+ }catch(e){
+   row.status='FAIL'
+   row.error=String(e.stack).slice(0,670)
+   await shot('-error').catch(()=>{})
+ }finally{
+  rows.push(row)
+  console.log(width,row.status,row.source,JSON.stringify(row.diagnostics),row.error||'')
+  await context.close()
+ }
+}
+;(async()=>{
+ const b=await chromium.launch({channel:'chrome'})
+ const sizes=publicSite?[[390,844,true],[1440,900,true]]:[[320,740],[390,844,true],[768,1024],[1024,768],[1440,900,true],[1920,1080],[820,820],[1280,720],[360,800]]
+ for(let n=0;n<sizes.length;n+=1)await Promise.all(sizes.slice(n,n+1).map(([w,h,f])=>check(b,w,h,!!f)))
+ const report={browser:'Chrome '+b.version(),host,time:new Date().toISOString(),rows}
+ fs.writeFileSync(publicSite?'public.json':'browser.json',JSON.stringify(report,null,2))
+ await b.close()
+ if(rows.some(r=>r.status!=='PASS'))process.exitCode=1
+})()
